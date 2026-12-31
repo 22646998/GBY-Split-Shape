@@ -2,7 +2,7 @@
 
 按行列等分图形，精确控制间距和边距。
 
-**[下载 GBY-Split Shape v0.1.4（ZIP）](https://github.com/22646998/GBY-Split-Shape/raw/refs/heads/main/GBY-Split-Shape-0.1.4.zip)**　·　适用于 macOS 上的 Sketch
+**[下载 GBY-Split Shape v0.1.4（ZIP）](https://github.com/22646998/GBY-Split-Shape/releases/download/v0.1.4/GBY-Split-Shape-0.1.4.zip)**　·　适用于 macOS 上的 Sketch
 
 ![GBY-Split Shape v0.1.4 的图形分割面板与示例](preview.png)
 
