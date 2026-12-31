@@ -1,0 +1,29 @@
+{
+  "name": "GBY-Split Shape",
+  "version": "0.1.4",
+  "identifier": "local.gby.sketch.splitshape",
+  "description": "预览网格，在原位按行列等分所选图形，可分别设置行列间距和边距。",
+  "author": "GBY",
+  "icon": "icon.png",
+  "commands": [
+    {
+      "name": "图形分割侧栏",
+      "identifier": "split.open",
+      "script": "main.js",
+      "handler": "onRun"
+    },
+    {
+      "name": "按上次参数再次分割",
+      "identifier": "split.again",
+      "script": "main.js",
+      "handler": "onAgain"
+    }
+  ],
+  "menu": {
+    "title": "GBY-Split Shape",
+    "items": [
+      "split.open",
+      "split.again"
+    ]
+  }
+}

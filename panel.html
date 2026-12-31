@@ -1,0 +1,387 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GBY-Split Shape</title><style>
+:root{color-scheme:light dark;--bg:white;--txt:#202532;--well:#f7f9fc;--soft:#f0f3f7;--dot:#dbe2ec;--accent:#087c6b;--tint:#e0f6ef;--cta:#2464ef;--warn:#c05120;--ink:#495469;--tile:#12b49c}
+@media(prefers-color-scheme:dark){:root{--txt:#f4f5fa;--well:#1b1e24;--soft:#34363d;--dot:#373c46;--accent:#54ddc3;--tint:#16483f;--warn:#ffad83;--cta:#3678ff;--ink:#ccd0db;--tile:#1ac3a8}}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}
+body{font:12px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--txt);background:var(--bg)}
+button,input{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;min-width:0}
+button{display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:7px;font-weight:500}
+button:hover{background:var(--soft)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid #578cff;outline-offset:-1px}
+input{-webkit-user-select:text;user-select:text;accent-color:var(--cta)}
+:root{--line:#e6e8ef;--sub:#757b89;--brand:#514fe4;--light:#f6f7fa;--muted:#525967}
+@media(prefers-color-scheme:dark){:root{--bg:#232429;--line:#373940;--sub:#a2a6b1;--brand:#6666ef;--light:#202126;--muted:#c9ccd3}}
+[hidden]{display:none!important}
+html,body{height:100%;width:100%;padding:0;margin:0;overflow:hidden}
+body{font-size:12px;-webkit-font-smoothing:antialiased}
+button{transition:background-color .1s,color .1s}
+button svg{flex:none}
+#dock{height:100%;width:100%;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+#header{flex:none;display:flex;align-items:center;padding:1px 7px 0 11px;gap:1px;height:43px}
+#header strong{display:flex;align-items:center;gap:8px;letter-spacing:-.15px;font-weight:670;font-size:13px;margin-right:auto;white-space:nowrap}
+#header img{height:21px;width:21px;display:block}
+#header button{width:25px;height:27px;flex:none;color:var(--muted)}
+#header button:hover,#header button[aria-expanded=true]{background:var(--soft)}
+#menu{position:absolute;top:37px;right:9px;min-width:145px;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 22px #12183324;z-index:6;border-radius:10px;padding:4px}
+#menu button{justify-content:flex-start;height:31px;width:100%;text-align:left;padding:0 9px;font-size:12px}
+#quit{margin-top:3px;border-top:1px solid var(--line);border-radius:0 0 6px 6px}
+#workspace{min-height:0;overflow:auto;flex:1;padding:0 11px 14px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8883 transparent}
+#footer{position:relative;flex:none;background:var(--light);border-top:1px solid var(--line);padding:11px 12px 13px}
+#apply{font-size:12.5px;height:36px;border-radius:8px}
+#apply:disabled{opacity:.62}
+#note{font-size:10.5px;line-height:15px;min-height:30px;height:auto;align-items:center;margin-bottom:8px}
+#restore{display:flex;width:44px;height:44px;gap:0;padding:0 4px 0 1px;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-right:0;border-radius:11px 0 0 11px}
+#restore img{display:block;width:23px;height:23px}
+#restore:hover{background:var(--well);color:var(--brand)}
+#restore:hover img{transform:translateX(-1px)}
+body.folded{background:transparent}
+
+#header strong{gap:7px;font-size:12.5px}
+#art{border-radius:11px;background-color:var(--well);background-image:radial-gradient(var(--dot) .8px,transparent 1px);background-size:12px 12px;border:1px solid var(--line);height:clamp(158px,28vh,274px);display:flex;flex-direction:column;padding:8px 10px;gap:9px}
+#art .line{color:var(--sub);font-size:11px;height:21px}
+#art .line span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:var(--well)}
+#art button{color:var(--sub);height:23px;width:23px;flex:none}
+#graphic{display:block;flex:1;min-height:0;width:100%}
+#meta{align-self:center;background:var(--well);color:var(--muted);font-size:10.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.line{display:flex;align-items:center;justify-content:space-between;gap:6px}
+h2{font-size:12px;margin:0;font-weight:620}
+#quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 16px}
+#quick button{border:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;gap:4px;height:51px;font-size:10.5px;font-weight:550}
+#quick button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--tint)}
+#quick i{display:grid;width:22px;height:15px;gap:2px}
+#quick i b{background:currentColor;border-radius:1px;opacity:.9}
+.block{border-top:1px solid var(--line);padding:13px 0 15px}
+#quantity{color:var(--sub);font-size:11px}
+.pair{display:grid;grid-template-columns:1fr 25px 1fr;column-gap:4px;align-items:end}
+.control{min-width:0}
+.control label{font-size:11px;color:var(--muted);display:block;margin:10px 0 6px}
+#swap,#link{color:var(--muted);height:30px;font-size:17px}
+#link[aria-pressed=true]{color:var(--accent);background:var(--tint)}
+.stepper{border:1px solid var(--line);background:var(--bg);border-radius:7px;display:flex;height:30px;align-items:center;overflow:hidden}
+.stepper button{font-size:16px;font-weight:400;color:var(--muted);height:100%;width:23px;flex:none;border-radius:0}
+.stepper input{text-align:center;width:100%;height:100%;font-variant-numeric:tabular-nums;font-size:12px}
+.stepper:focus-within{border-color:var(--cta)}
+.stepper input:focus{outline:0}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+#marginRow{margin-top:13px}
+#marginRow .stepper{width:calc((100% - 33px) / 2)}
+#options{border-bottom:1px solid var(--line)}
+#group{appearance:none;-webkit-appearance:none;background:#a3a9b5;border-radius:15px;width:27px;height:16px;padding:2px;cursor:pointer}
+#group:before{content:"";display:block;width:12px;height:12px;background:#fff;border-radius:50%;box-shadow:0 1px 2px #0002}
+#group:checked{background:var(--cta)}
+#group:checked:before{transform:translateX(11px)}
+#footer{flex:none}
+#note{display:flex;color:var(--sub);min-height:30px;font-size:10.5px;line-height:15px}
+#note.warn{color:var(--warn)}#note.done{color:var(--accent)}
+#actions{display:grid;grid-template-columns:32% 1fr;gap:6px}
+#actions button{height:34px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:550;background:var(--bg);white-space:nowrap}
+#actions #apply{color:white;border-color:var(--cta);background:var(--cta)}
+#actions button:hover{filter:brightness(.96)}
+#menu{min-width:158px}
+@media(max-width:233px){#header strong{font-size:11px;gap:4px}#header{padding-left:7px;padding-right:3px}#header button{width:21px}.stepper button{width:17px}#quick{gap:4px}}
+@media(max-height:700px){#art{height:152px}#quick{margin:7px 0 9px}#quick button{height:42px;gap:2px}.block{padding:10px 0}.control label{margin:5px 0 4px}}
+</style><script>
+function gbyPixel(n){return Math.round(Number(n)*2)/2}
+</script></head><body>
+<button id="restore" hidden aria-label="展开 GBY-Split Shape" title="展开 GBY-Split Shape"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M10.5 3 5.5 8l5 5"/></svg><img src="icon.png" alt=""></button>
+<main id="dock">
+<header id="header">
+ <strong><img src="icon.png" alt="">GBY-Split Shape</strong>
+ <button id="more" aria-label="更多操作" title="更多操作" aria-controls="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="2.8" cy="8" r="1.25"/><circle cx="8" cy="8" r="1.25"/><circle cx="13.2" cy="8" r="1.25"/></svg></button>
+ <button id="fold" aria-label="收起 GBY-Split Shape" title="收起 GBY-Split Shape" aria-controls="dock"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3.3 2.8 5.1 5.2-5.1 5.2M8 2.8l5.2 5.2L8 13.2"/></svg></button>
+</header>
+<div id="menu" hidden><button id="previous">读取已保存的参数</button><button id="reset">恢复默认参数</button><button id="quit">关闭 GBY-Split Shape</button></div>
+<section id="workspace">
+
+<section id="art">
+ <div class="line"><span id="title">分割预览</span><button id="refresh" title="刷新选区" aria-label="刷新选区"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4h-4M14 7A6 6 0 1 0 13 11"/></svg></button></div>
+ <canvas id="graphic" role="img" aria-label="网格预览"></canvas>
+ <span id="meta"></span>
+</section>
+<div id="quick"></div>
+<section class="block"><div class="line"><h2>分割数量</h2><span id="quantity"></span></div>
+<div class="pair">
+<div class="control"><label for="cols">列数</label><div class="stepper" data-key="cols"></div></div>
+<button id="swap" title="交换行列" aria-label="交换行列">⇄</button>
+<div class="control"><label for="rows">行数</label><div class="stepper" data-key="rows"></div></div>
+</div></section>
+<section class="block"><h2>间距和边距</h2>
+<div class="pair">
+<div class="control"><label for="gx">列间距 · px</label><div class="stepper" data-key="gx"></div></div>
+<button id="link" title="联动行列间距" aria-label="联动行列间距"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 6H5a3 3 0 0 0 0 6h2m4 0h2a3 3 0 0 0 0-6h-2M6.7 9h4.6"/></svg></button>
+<div class="control"><label for="gy">行间距 · px</label><div class="stepper" data-key="gy"></div></div>
+</div>
+<div class="line" id="marginRow"><label for="margin">四周边距 · px</label><div class="stepper" data-key="margin"></div></div>
+</section>
+<div class="block line" id="options"><label for="group">分割后自动编组</label><input id="group" type="checkbox" role="switch"></div>
+</section>
+<footer id="footer"><div id="note" role="status"></div><div id="actions"><button id="save" title="只保存参数，不改变画布">保存参数</button><button id="apply">原位分割</button></div></footer>
+</main><script>
+function defaults(){
+ return {cols:3,rows:1,gx:20,gy:20,margin:0,link:true,group:false}
+}
+function requireGrid(condition,message){if(!condition)throw Error(message)}
+function numbers(x){
+ var cfg={link:!!x.link,group:!!x.group};
+ ['cols','rows','gx','gy','margin'].forEach(function(k,i){
+  var value=Number(x[k]);
+  requireGrid(x[k]!==null&&String(x[k]).trim()!==''&&isFinite(value),'请填写所有数值');
+  if(i<2)requireGrid(value>=1&&value===Math.floor(value),'行数和列数必须是正整数');
+  else requireGrid(value>=0,'间距和边距不能小于 0');
+  cfg[k]=i<2?value:gbyPixel(value)
+ });
+ if(cfg.link)cfg.gy=cfg.gx;
+ requireGrid(cfg.cols*cfg.rows>1,'请至少分成两格');
+ requireGrid(cfg.cols*cfg.rows<=1200,'一次最多生成 1,200 个图层，请减少行列数');
+ return cfg
+}
+function measureGrid(box,p){
+ var width=(box.w-p.margin*2-p.gx*(p.cols-1))/p.cols;
+ var height=(box.h-p.margin*2-p.gy*(p.rows-1))/p.rows;
+ requireGrid(isFinite(width)&&width>=.01,'可用宽度不足，请减小列间距或边距');
+ requireGrid(isFinite(height)&&height>=.01,'可用高度不足，请减小行间距或边距');
+ return {w:width,h:height,stepX:width+p.gx,stepY:height+p.gy}
+}
+function checkAll(boxes,p){
+ requireGrid(boxes.length*p.rows*p.cols<=1200,'一次最多生成 1,200 个图层，请减少选区或行列数');
+ return boxes.map(function(box,i){
+  try{return measureGrid(box,p)}catch(e){throw Error((boxes.length>1?'第 '+(i+1)+' 个图层'+ '，':'')+e.message)}
+ })
+}
+
+const $=id=>document.getElementById(id),send=p=>window.webkit?.messageHandlers?.splitView?.postMessage(JSON.stringify(p));
+let opts=defaults(),sel={},previewImage=null,folded=false,scrollBefore=0,sending=false,drawState=null;
+const decimal=n=>String(Math.round(n*100)/100);
+const presets=[[2,1],[3,1],[2,2],[3,3]];
+const fieldNames={cols:'列数',rows:'行数',gx:'列间距',gy:'行间距',margin:'四周边距'};
+function note(s,kind=''){$('note').textContent=s;$('note').className=kind}
+function paint(){
+ if(folded)return;
+ const canvas=$('graphic'),vw=canvas.clientWidth,vh=canvas.clientHeight;
+ if(!vw||!vh)return;
+ const scale=window.devicePixelRatio||1;
+ canvas.width=vw*scale;canvas.height=vh*scale;
+ const g=canvas.getContext('2d');g.scale(scale,scale);
+ if(!drawState)return;
+ const {box,b,p}=drawState;
+ const z=Math.min((vw-8)/box.w,(vh-8)/box.h);
+ g.translate((vw-box.w*z)/2,(vh-box.h*z)/2);
+ if(p.margin>0){
+  g.lineWidth=1;g.strokeStyle='#8596a6';g.setLineDash([3,3]);
+  g.strokeRect(-.5,-.5,box.w*z+1,box.h*z+1);g.setLineDash([])
+ }
+ g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--tile').trim();
+ for(let i=0;i<p.cols;i++)for(let j=0;j<p.rows;j++){
+  const x=(p.margin+b.stepX*i)*z,y=(p.margin+b.stepY*j)*z,w=b.w*z,h=b.h*z;
+  if(previewImage?.naturalWidth){g.drawImage(previewImage,x,y,w,h)}
+  else{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,Math.min(w/5,h/5,3));else g.rect(x,y,w,h);g.fill()}
+ }
+ if(p.cols>1&&p.gx*z<1||p.rows>1&&p.gy*z<1){
+  g.fillStyle='rgba(125,147,164,.72)';
+  if(p.gx*z<1)for(let i=1;i<p.cols;i++)g.fillRect((p.margin+b.stepX*i)*z-.5,p.margin*z,1,(box.h-2*p.margin)*z);
+  if(p.gy*z<1)for(let j=1;j<p.rows;j++)g.fillRect(p.margin*z,(p.margin+b.stepY*j)*z-.5,(box.w-2*p.margin)*z,1)
+ }
+}
+function render(){
+ const real=!!sel.key,boxes=real?sel.boxes:[{w:360,h:198}],box=boxes[0];
+ const count=opts.cols*opts.rows*boxes.length;
+ $('title').textContent=!real?'示例预览':boxes.length===1?sel.name:'已选 '+boxes.length+' 个图层 · 预览第一项';
+ $('quantity').textContent=count>0&&Number.isInteger(count)?'共 '+count+' 格':'—';
+ $('link').setAttribute('aria-pressed',String(opts.link));$('link').title=opts.link?'点击取消间距联动':'点击联动行列间距';
+ [...$('quick').children].forEach((btn,i)=>btn.setAttribute('aria-pressed',String(+opts.cols===presets[i][0]&&+opts.rows===presets[i][1])));
+ $('save').disabled=sending;$('apply').disabled=true;$('apply').textContent=sending?'正在分割…':'原位分割';
+ drawState=null;
+ try{
+  const p=numbers(opts);
+  const grid=checkAll(boxes,p)[0];
+  drawState={box,b:grid,p};
+  $('meta').textContent='每格 '+(grid.w===gbyPixel(grid.w)&&grid.h===gbyPixel(grid.h)?'':'≈ ')+gbyPixel(grid.w)+' × '+gbyPixel(grid.h)+' px';
+  if(real){
+   $('apply').disabled=sending;$('apply').textContent=sending?'正在分割…':'原位分割为 '+count+' 格';
+   note('将在原位替换所选图层，可按 ⌘Z 撤销。')
+  }else note(sel.error||'请在画布上选择要分割的图形')
+ }catch(e){
+  try{numbers(opts)}catch(err){$('save').disabled=true}
+  $('meta').textContent='请调整参数';note(e.message,'warn')
+ }
+ paint()
+}
+function load(p){
+ opts={...p};for(const k of Object.keys(fieldNames))$(k).value=opts[k];
+ $('group').checked=opts.group;render()
+}
+function change(k,value){
+ opts[k]=value;
+ if(opts.link&&(k==='gx'||k==='gy')){
+  const other=k==='gx'?'gy':'gx';opts[other]=$(other).value=value
+ }
+ render()
+}
+for(const [cols,rows] of presets){
+ const button=document.createElement('button'),icon=document.createElement('i');
+ icon.style.gridTemplateColumns='repeat('+cols+',1fr)';icon.style.gridTemplateRows='repeat('+rows+',1fr)';
+ for(let i=0;i<cols*rows;i++)icon.append(document.createElement('b'));
+ button.append(icon,document.createTextNode(cols+' × '+rows));
+ button.title=cols+' 列 '+rows+' 行';button.setAttribute('aria-label',button.title);
+ button.onclick=()=>load({...opts,cols,rows});$('quick').append(button)
+}
+for(const el of document.querySelectorAll('.stepper')){
+ const k=el.dataset.key,min=['cols','rows'].includes(k)?1:0;
+ const field=document.createElement('input');
+ field.type='number';field.min=min;field.id=k;field.step=min?'1':'0.5';
+ field.oninput=()=>change(k,field.value);
+ function step(n){field.value=decimal(Math.max(min,(min?(+field.value||0):gbyPixel(+field.value||0))+(min?n:n*.5)));change(k,field.value)}
+ function btn(n){const b=document.createElement('button');b.setAttribute('aria-label',(n===1?'增加':'减少')+fieldNames[k]);b.textContent=n===1?'＋':'−';b.onclick=e=>step(n*(e.shiftKey?10:1));return b}
+ field.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();step((e.shiftKey?10:1)*(e.key==='ArrowUp'?1:-1))}};
+ el.append(btn(-1),field,btn(1))
+}
+$('group').onchange=e=>{opts.group=e.target.checked;render()};
+$('swap').onclick=()=>load({...opts,cols:opts.rows,rows:opts.cols,gx:opts.gy,gy:opts.gx});
+$('link').onclick=()=>load({...opts,link:!opts.link,gy:opts.link?opts.gy:opts.gx});
+$('refresh').onclick=()=>send({op:'refresh'});
+$('save').onclick=()=>{if(!folded&&!$('save').disabled)send({op:'save',cfg:numbers(opts)})};
+$('apply').onclick=()=>{
+ if(folded||sending||!sel.key||$('apply').disabled)return;
+ const cfg=numbers(opts);sending=true;render();send({op:'split',cfg,key:sel.key})
+};
+window.splitInput=(s,p)=>{
+ sel=s||{};previewImage=null;
+ if(s?.image){const img=previewImage=new Image();img.onload=paint;img.src='data:image/png;base64,'+s.image}
+ if(p)load(p);else render()
+};
+window.splitDone=(ok,message)=>{sending=false;render();note(message,ok?'done':'warn')};
+function pop(v){$('menu').hidden=!v;$('more').setAttribute('aria-expanded',String(v))}
+function fold(v,host=false){
+ if(folded===v)return;
+ pop(false);if(v){scrollBefore=$('workspace').scrollTop;document.activeElement?.blur()}
+ folded=v;$('dock').hidden=v;$('restore').hidden=!v;document.body.classList.toggle('folded',v);
+ if(!host)send({op:'shrink',value:v});
+ if(!v)requestAnimationFrame(()=>{$('workspace').scrollTop=scrollBefore;paint()})
+}
+window.toggleSplit=()=>fold(!folded);window.syncSplit=v=>fold(v,true);
+window.gbyLayoutSync=()=>send({op:'syncDock'});window.closeSplit=()=>send({op:'close'});
+$('fold').onclick=()=>fold(true);$('restore').onclick=()=>fold(false);$('more').onclick=()=>pop($('menu').hidden);
+$('quit').onclick=window.closeSplit;$('reset').onclick=()=>{load(defaults());pop(false)};
+$('previous').onclick=()=>{send({op:'previous'});pop(false)};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,#more'))pop(false)});
+document.addEventListener('keydown',e=>{
+ if(folded||e.isComposing)return;
+ if(e.key==='Escape'){if(!$('menu').hidden)pop(false);else fold(true)}
+ if(e.key==='Enter'&&!e.target.closest('button')&&$('menu').hidden){e.preventDefault();$('apply').click()}
+});
+const dark=matchMedia('(prefers-color-scheme: dark)');
+dark.addEventListener('change',()=>{paint();send({op:'appearance',night:dark.matches})});
+new ResizeObserver(paint).observe($('graphic'));
+load(defaults());send({op:'ready',night:dark.matches});
+
+</script><!--GBY-WIDTH-START--><script>(function gbySideResize(){
+ 'use strict';
+ const bridge='splitView';
+ if(!window.webkit?.messageHandlers?.[bridge]||document.getElementById('gby-resize'))return;
+ const min=248,max=1000, grip=document.createElement('div'),css=document.createElement('style');
+ css.textContent=`
+ #gby-resize{position:fixed;top:0;bottom:0;left:0;width:7px;z-index:2147483646;cursor:ew-resize;touch-action:none;-webkit-user-select:none;user-select:none;outline:0}
+ #gby-resize span{display:none;position:absolute;left:10px;top:var(--y);transform:translateY(-50%);width:max-content;padding:4px 8px;color:#fff;background:#253247ed;border-radius:6px;font:500 11px -apple-system,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+ #gby-resize.dragging span{display:block}
+ body.parked #gby-resize,body:not(.docked).folded #gby-resize{display:none}
+ @media(max-width:90px){#gby-resize{display:none}}
+ @media(min-width:420px){#workspace{padding-inline:16px}#header{padding-left:16px;padding-right:12px}#footer{padding-inline:16px}}
+ @media(min-width:620px){#workspace{padding-inline:22px}#header{padding-left:22px;padding-right:16px}#footer{padding-inline:22px}}
+ `;
+ document.head.append(css);
+ grip.id='gby-resize';grip.tabIndex=0;grip.setAttribute('role','separator');
+ grip.setAttribute('aria-label','调整侧栏宽度');grip.setAttribute('aria-orientation','vertical');
+ grip.setAttribute('aria-valuemin',min);grip.setAttribute('aria-valuemax',max);
+ grip.title='拖动调整宽度，双击恢复 248 pt';
+ const bubble=document.createElement('span');grip.append(bubble);document.body.append(grip);
+ let drag=null,frame=0;
+ const clamp=w=>Math.max(min,Math.min(max,Math.round(w)));
+ function send(w,commit){
+  window.webkit.messageHandlers[bridge].postMessage(JSON.stringify({op:'gbyWidth',width:clamp(w),commit}));
+ }
+ function update(){
+  const width=clamp(innerWidth);
+  bubble.textContent=width+' pt';
+  grip.setAttribute('aria-valuenow',String(width));
+ }
+ function move(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  drag.next=clamp(drag.initial+drag.x-e.screenX);
+  if(!frame)frame=requestAnimationFrame(()=>{
+   frame=0;
+   if(drag&&drag.next!==drag.last){send(drag.next,false);drag.last=drag.next}
+  });
+ }
+ function finish(e,revert=false){
+  if(!drag||(e&&e.pointerId!==drag.id))return;
+  const old=drag;drag=null;
+  cancelAnimationFrame(frame);frame=0;
+  grip.classList.remove('dragging');
+  if(grip.hasPointerCapture(old.id))grip.releasePointerCapture(old.id);
+  if(old.next!==old.initial||old.last!==old.initial)send(revert?old.initial:old.next,true);
+ }
+ grip.addEventListener('pointerdown',e=>{
+  if(drag||e.button!==0||!e.isPrimary)return;
+  e.preventDefault();e.stopPropagation();
+  grip.setPointerCapture(e.pointerId);
+  drag={x:e.screenX,id:e.pointerId,initial:innerWidth,last:innerWidth,next:innerWidth};
+  grip.style.setProperty('--y',Math.min(innerHeight-20,Math.max(20,e.clientY))+'px');
+  grip.classList.add('dragging');update()
+ });
+ grip.addEventListener('pointermove',move);
+ grip.addEventListener('pointerup',e=>{move(e);finish(e)});
+ grip.addEventListener('pointercancel',e=>finish(e,true));
+ grip.addEventListener('lostpointercapture',e=>finish(e));
+ window.addEventListener('blur',()=>finish(null));
+ window.addEventListener('keydown',e=>{
+  if(drag&&e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();finish(null,true);return}
+  if(e.target!==grip||drag)return;
+  let width=innerWidth;
+  if(e.key==='ArrowLeft')width+=e.shiftKey?40:8;
+  else if(e.key==='ArrowRight')width-=e.shiftKey?40:8;
+  else if(e.key==='Home')width=min;
+  else if(e.key==='End')width=max;
+  else return;
+  e.stopImmediatePropagation();e.preventDefault();send(width,true)
+ },true);
+ grip.addEventListener('dblclick',e=>{e.preventDefault();e.stopPropagation();send(min,true)});
+ window.addEventListener('resize',update);update();
+ 
+})();
+</script><!--GBY-WIDTH-END--><script>
+// Snap after editing so typing a decimal point never moves the caret.
+(function gbyPixelFields(){
+ const ids=["gx", "gy", "margin"];
+ for(const key of ids){
+  const el=document.getElementById(key);
+  if(!el)throw Error('Missing pixel field '+key);
+  el.step='0.5';
+  if(el.type!=='number')continue;
+  function commit(){
+   if(!el.value||!Number.isFinite(el.valueAsNumber))return;
+   let v=gbyPixel(el.valueAsNumber);
+   if(el.min!=='')v=Math.max(+el.min,v);
+   if(el.max!=='')v=Math.min(+el.max,v);
+   if(el.value!==String(v)){
+    el.value=String(v);
+    el.dispatchEvent(new Event('input',{bubbles:true}))
+   }
+  }
+  el.addEventListener('change',commit,true);
+  el.addEventListener('blur',commit);
+  el.addEventListener('keydown',e=>{
+   if(e.key==='Enter'&&!e.isComposing)commit();
+   if(!['ArrowUp','ArrowDown'].includes(e.key)||e.defaultPrevented)return;
+   e.preventDefault();e.stopPropagation();
+   const step=e.shiftKey?5:.5;
+   let v=gbyPixel(Number(el.value||el.min||0))+(e.key==='ArrowUp'?step:-step);
+   if(el.min!=='')v=Math.max(v,+el.min);
+   if(el.max!=='')v=Math.min(v,+el.max);
+   el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));
+   if(el.id==='size'&&typeof commitSize==='function')commitSize()
+  })
+ }
+})();
+</script></body></html>

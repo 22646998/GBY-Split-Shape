@@ -1,0 +1,35 @@
+# GBY-Split Shape · 图形分割
+
+按行列等分图形，精确控制间距和边距。
+
+**[下载 GBY-Split Shape v0.1.4（ZIP）](https://github.com/22646998/GBY-Split-Shape/raw/refs/heads/main/GBY-Split-Shape-0.1.4.zip)**　·　适用于 macOS 上的 Sketch
+
+![GBY-Split Shape v0.1.4 的图形分割面板与示例](preview.png)
+
+**支持二次编辑。** 每个分块都是独立的 Sketch 图层，可分别移动、缩放或调整样式。即使选择了自动编组，也可以进入组内继续编辑。
+
+## 安装
+
+1. 下载上方的 ZIP 文件并解压。
+2. 双击 `GBY-Split Shape.sketchplugin`，在 Sketch 中确认安装。
+3. 打开 Sketch 的「插件」菜单，选择「GBY-Split Shape」中的「图形分割侧栏」。
+
+## 使用
+
+1. 选中待分割的图形，选择预设网格，或填写行数与列数。
+2. 设置水平和垂直间距、四周边距，查看每格尺寸。
+3. 确认网格后执行分割。可选择在分割后自动编组，或再次调用上次参数。
+
+## 从源码构建
+
+插件源码可二次编辑。修改后可自行重新打包。
+
+[main.js](main.js) 负责与 Sketch 通信，[panel.html](panel.html) 是插件界面，[manifest.json](manifest.json) 定义菜单和命令。
+
+下载完整仓库后，在仓库目录下运行以下命令。构建脚本只使用 Python 3 标准库。
+
+```sh
+python3 build.py
+```
+
+生成的安装包位于 `dist/GBY-Split-Shape-0.1.4.zip`。
