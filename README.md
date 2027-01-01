@@ -2,9 +2,9 @@
 
 按行列等分图形，精确控制间距和边距。
 
-**[下载 GBY-Split Shape v0.1.5（ZIP）](https://github.com/22646998/GBY-Split-Shape/releases/download/v0.1.5/GBY-Split-Shape-0.1.5.zip)**　·　适用于 macOS 上的 Sketch
+**[下载 GBY-Split Shape v0.1.6（ZIP）](https://github.com/22646998/GBY-Split-Shape/releases/download/v0.1.6/GBY-Split-Shape-0.1.6.zip)**　·　适用于 macOS 上的 Sketch
 
-![GBY-Split Shape v0.1.5 · 图形分割面板与示例](preview.png)
+![GBY-Split Shape v0.1.6 · 图形分割面板与示例](preview.png)
 
 **支持二次编辑。** 每个分块都是独立的 Sketch 图层，可分别移动、缩放或调整样式。即使选择了自动编组，也可以进入组内继续编辑。
 
@@ -14,9 +14,11 @@
 2. 双击 `GBY-Split Shape.sketchplugin`，在 Sketch 中确认安装。
 3. 打开 Sketch 的「插件」菜单，选择「GBY-Split Shape」中的「图形分割侧栏」。
 
+选择「插件 → GBY-Split Shape → 关闭面板」可关闭这个插件的面板。双箭头可收起面板，其他插件和设计稿保持打开。
+
 ## 版本更新
 
-从 v0.1.5 起，Sketch 会根据[版本信息](appcast.json)检查更新，并在有新版时提示安装。使用早期版本的用户，请先手动安装一次本页的 ZIP。
+从 v0.1.6 起，Sketch 会根据[版本信息](appcast.json)检查更新，并在有新版时提示安装。使用早期版本的用户，请先手动安装一次本页的 ZIP。
 
 ## 使用
 
@@ -36,6 +38,6 @@
 python3 build.py
 ```
 
-生成的安装包位于 `dist/GBY-Split-Shape-0.1.5.zip`。
+生成的安装包位于 `dist/GBY-Split-Shape-0.1.6.zip`。
 
 构建时还会生成 dist/appcast.json。发布新版时，先将 ZIP 上传到对应的 GitHub Release，再用构建生成的 JSON 更新仓库根目录的 appcast.json。如果在自己的仓库发布，请同时修改 manifest.json 中的 homepage 和 appcast 地址。
