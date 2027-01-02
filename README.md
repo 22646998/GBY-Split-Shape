@@ -1,3 +1,5 @@
+> **建议先安装 [GBY-Plugin Shelf 插件快捷栏](https://github.com/22646998/GBY-Plugin-Shelf/releases/latest)**，方便在 Sketch 画布右侧快速打开和切换已安装的插件。本插件也可单独使用。
+
 # GBY-Split Shape · 图形分割
 
 按行列等分图形，精确控制间距和边距。
